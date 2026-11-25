@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M57.biz – Exfiltración de datos | HABOCK</title>
+
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/zenburn.min.css">
+
+    <style>
+        .reveal {
+            color: #1e2b37;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3 {
+            color: #0b3954;
+            font-weight: 600;
+        }
+
+        .slide-title {
+            color: #1f7a8c;
+            border-bottom: 3px solid #1f7a8c;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .command-box {
+            background: #f0f5fa;
+            padding: 20px;
+            border-radius: 16px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 6px solid #2a7faa;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .command {
+            color: #1b6b8f;
+            font-weight: bold;
+        }
+
+        .explanation {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .example {
+            background: #fef7e8;
+            padding: 12px 18px;
+            border-radius: 14px;
+            margin-top: 12px;
+            border-left: 4px solid #e67e22;
+            font-size: 0.9em;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        .tip {
+            background: #dff0ea;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border-left: 5px solid #1e7e5e;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .warning {
+            background: #fbe9e7;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border-left: 5px solid #c44536;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 24px;
+            margin-top: 20px;
+            padding: 0;
+            text-align: left;
+        }
+
+        .grid-list li {
+            list-style-type: none;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        .grid-list li::before {
+            content: "▹";
+            color: #1f7a8c;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .small-note {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            opacity: 0.85;
+        }
+
+        .university-badge {
+            background: #022b40;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .matrix-scale {
+            background: white;
+            padding: 14px;
+            border-radius: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            font-size: 0.85rem;
+        }
+
+        .risk-highlight {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #bf4e3f;
+        }
+
+        .fragment.step {
+            opacity: 0.9;
+            transition: all 0.2s;
+        }
+
+        .tool-card {
+            padding: 18px;
+            border-radius: 14px;
+            background: #f5f8fa;
+            border-left: 5px solid #1f7a8c;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .severity-table {
+            width: 95%;
+            margin: 15px auto;
+            border-collapse: collapse;
+            font-size: 0.78em;
+            text-align: left;
+        }
+
+        .severity-table th,
+        .severity-table td {
+            padding: 9px 12px;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+
+        .severity-table th {
+            background: #f0f5fa;
+            color: #0b3954;
+        }
+
+        .process-step {
+            padding: 15px;
+            background: #f0f5fa;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .reveal img {
+            max-height: 260px;
+            object-fit: contain;
+        }
+
+        .quote-box {
+            background: #f5f8fa;
+            padding: 18px 22px;
+            border-radius: 14px;
+            border-left: 5px solid #0b3954;
+            font-style: italic;
+            text-align: left;
+        }
+
+        @media (max-width: 900px) {
+            .three-column,
+            .two-column,
+            .grid-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ========================================================= -->
+<!-- PORTADA -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h2 class="slide-title">
+            🔍 M57 · doTBZ – Exfiltración de datos
+        </h2>
+        <a href="https://digitalcorpora.org/corpora/scenarios/m57-jean/">https://digitalcorpora.org/corpora/scenarios/m57-jean/</a>
+        <p class="small-note">
+            Investigación forense digital · Basado en el caso NPS 2008 M57 Jean
+        </p>
+        <aside class="notes">Caso real de fuga de información. La hoja de cálculo confidencial apareció en foro de competidor.</aside>
+    </section>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- 1. EMPRESA Y CORPORACIÓN VIRTUAL -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h3 class="slide-title">
+            1. Organización: M57.biz
+        </h3>
+
+        <div class="command-box">
+            <p>
+                <strong>Perfil de la Empresa</strong>
+            </p>
+            <p style="font-size:18px;">
+                Startup de catálogo de <strong>body art</strong> · $3M inicial → cerrando ronda de <strong>$10M</strong>.
+                Empresa distribuida con trabajo remoto y reuniones periódicas.
+            </p>
+        </div>
+
+        <div class="two-column" style="font-size:22px;">
+            <div class="tool-card">
+                <strong>Fundadores</strong>
+                <p>
+                    • 2 dueños<br>
+                    • 10 empleados (1er año)
+                </p>
+            </div>
+
+            <div class="tool-card">
+                <strong>Staff Actual</strong>
+                <p>
+                    • <strong>Alison</strong> (Presidenta) · <strong>Jean</strong> (CFO)<br>
+                    • <strong>Programadores:</strong> Bob, Carole, David, Emmy<br>
+                    • <strong>Marketing:</strong> Gina, Harris · <strong>BizDev:</strong> Indy
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h3>Corporación Virtual</h3>
+
+        <div class="two-column">
+            <div class="tool-card">
+                <strong>Programadores</strong>
+                <p>
+                    Trabajan desde casa · Chat online diario · Reunión semanal presencial en parque de oficinas.
+                </p>
+            </div>
+
+            <div class="tool-card">
+                <strong>Marketing &amp; BizDev</strong>
+                <p>
+                    Hoteles o Starbucks · Reuniones presenciales cada dos semanas.
+                </p>
+            </div>
+        </div>
+
+        <div class="tip" style="margin-top: 12px;">
+            📧 <strong>La mayoría de documentos se intercambian por correo electrónico.</strong>
+        </div>
+    </section>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- 2. EL CASO DE EXFILTRACIÓN Y CONTENIDO FILTRADO -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h3 class="slide-title">
+            2. Incidente: Exfiltración de Documentos
+        </h3>
+
+        <div class="warning"  style="font-size:18px;">
+            Hoja de cálculo con información <strong>confidencial</strong> publicada como adjunto en el foro de
+            <em>"soporte técnico"</em> de un competidor.
+        </div>
+
+        <div class="command-box">
+            <p class="command">✅ El archivo provenía del ordenador de Jean, CFO</p>
+            <p class="command">📎 Copia entregada: m57plan.xlsx</p>
+        </div>
+
+        <p class="explanation">
+            <strong>Preguntas centrales:</strong> ¿Cómo llegó al sitio del competidor? ¿Quién más estuvo involucrado?
+        </p>
+    </section>
+
+    <section>
+        <h3>Hoja Filtrada: m57plan.xlsx</h3>
+
+        <table class="severity-table"  style="font-size:20px;">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Posición</th>
+                    <th>Salario</th>
+                    <th>SSN</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Alison Smith</td>
+                    <td>Presidenta</td>
+                    <td>$140,000</td>
+                    <td>103-44-3134</td>
+                </tr>
+                <tr>
+                    <td>Jean Jones</td>
+                    <td>CFO</td>
+                    <td>$120,000</td>
+                    <td>432-34-6432</td>
+                </tr>
+                <tr>
+                    <td colspan="4"><strong>Programadores</strong></td>
+                </tr>
+                <tr>
+                    <td>Bob Blackman</td>
+                    <td>Apps 1</td>
+                    <td>$90,000</td>
+                    <td>493-46-3329</td>
+                </tr>
+                <tr>
+                    <td>Carol Canfred</td>
+                    <td>Apps 2</td>
+                    <td>$110,000</td>
+                    <td>894-33-4560</td>
+                </tr>
+                <tr>
+                    <td>Dave Daubert</td>
+                    <td>Q&amp;A</td>
+                    <td>$67,000</td>
+                    <td>331-95-1020</td>
+                </tr>
+                <tr>
+                    <td>Emmy Arlington</td>
+                    <td>Entry Level</td>
+                    <td>$57,000</td>
+                    <td>404-98-4079</td>
+                </tr>
+                <tr>
+                    <td colspan="4"><strong>Marketing</strong></td>
+                </tr>
+                <tr>
+                    <td>Gina Tangers</td>
+                    <td>Creative 1</td>
+                    <td>$80,000</td>
+                    <td>980-97-3311</td>
+                </tr>
+                <tr>
+                    <td>Harris Jenkins</td>
+                    <td>G &amp; C</td>
+                    <td>$105,000</td>
+                    <td>887-33-5532</td>
+                </tr>
+                <tr>
+                    <td colspan="4"><strong>BizDev</strong></td>
+                </tr>
+                <tr>
+                    <td>Indy Counterching</td>
+                    <td>Outreach</td>
+                    <td>$240,000</td>
+                    <td>123-45-6789</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="small-note">
+            Salario total anual: $3,002,700 + Beneficios 30%
+        </p>
+    </section>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- 3. VERSIONES ENFRENTADAS Y CREDENCIALES -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h3 class="slide-title">
+            3. Entrevistas Contradictorias
+        </h3>
+
+        <div class="two-column"  style="font-size:20px;">
+            <div class="warning">
+                <strong>Alison (Presidenta)</strong>
+                <p>
+                    • ❌ "No sé de qué habla Jean."<br>
+                    • ❌ "Nunca le pedí la hoja de cálculo."<br>
+                    • ❌ "Nunca la recibí por email."
+                </p>
+            </div>
+
+            <div class="tip">
+                <strong>Jean (CFO)</strong>
+                <p>
+                    • ✅ "Alison me pidió preparar la hoja para la ronda de financiación."<br>
+                    • ✅ "Alison me pidió enviarla por correo."
+                </p>
+            </div>
+        </div>
+
+        <div class="command-box" style="margin-top: 14px;">
+            <p>🔎 ¿Quién dice la verdad? La imagen forense resolverá la discrepancia.</p>
+        </div>
+    </section>
+
+    <section>
+        <h3>Credenciales Corporativas</h3>
+
+        <div class="two-column">
+            <div class="tool-card">
+                <strong>Alison Smith (Presidenta)</strong>
+                <p>
+                    📧 <code>alison@m57.biz</code><br>
+                    🔑 <code>ab=8989</code>
+                </p>
+            </div>
+
+            <div class="tool-card">
+                <strong>Jean (CFO)</strong>
+                <p>
+                    📧 <code>jean@m57.biz</code><br>
+                    🔑 <code>gick*1212</code>
+                </p>
+            </div>
+        </div>
+
+        <div class="warning" style="margin-top: 12px;">
+            Contraseñas débiles: posible vector de compromiso o suplantación.
+        </div>
+    </section>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- 4. ASIGNACIÓN FORENSE Y HOJA DE RUTA -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h3 class="slide-title">
+            4. Asignación Forense
+        </h3>
+
+        <div class="two-column">
+            <div class="tool-card">
+                <strong>Material Proporcionado</strong>
+                <p>
+                    • ✔️ Copia del disco duro de Jean (imagen forense)<br>
+                    • ✔️ Hoja de cálculo <code>m57plan.xlsx</code><br>
+                    • ✔️ EnCase (software de análisis)
+                </p>
+            </div>
+
+            <div class="command-box">
+                <p><strong>Evidencia Principal</strong></p>
+                <p class="command">📀 jeanm57.E01 (EnCase)</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h3>Hoja de Ruta Técnica</h3>
+
+        <div class="two-column"  style="font-size:22px;">
+            <div class="tool-card">
+                <strong>📆 Línea de tiempo</strong>
+                <p>Analizar $MFT, fechas de creación/modificación de <code>m57plan.xlsx</code> y posibles copias.</p>
+            </div>
+
+            <div class="tool-card">
+                <strong>📨 Correos electrónicos</strong>
+                <p>Buscar envíos desde <code>jean@m57.biz</code> a Alison o a cuentas externas.</p>
+            </div>
+
+            <div class="tool-card">
+                <strong>🌐 Historial web</strong>
+                <p>¿Se accedió al foro del competidor? ¿Subida directa desde el equipo de Jean?</p>
+            </div>
+
+            <div class="tool-card">
+                <strong>👥 Otras cuentas</strong>
+                <p>Suplantación de identidad, acceso con credenciales de Alison, logs de chat.</p>
+            </div>
+        </div>
+    </section>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- 5. PISTAS RELEVANTES E HIPÓTESIS -->
+<!-- ========================================================= -->
+
+<section>
+    <section>
+        <h3 class="slide-title">
+            5. Pistas Relevantes
+        </h3>
+
+        <ul class="grid-list">
+            <li>Las contraseñas son extremadamente simples. ¿Fueron reutilizadas en el foro del competidor?</li>
+            <li>El spreadsheet contiene SSN y salarios — información de alto valor.</li>
+            <li>La dinámica remota: el intercambio por email queda registrado en logs de servidor y cliente de correo.</li>
+            <li>Posible exfiltración mediante almacenamiento en la nube, USB o reenvío accidental.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Hipótesis de Investigación</h3>
+
+        <div class="quote-box">
+            <p>
+                “Formula y contrasta tus hipótesis sobre el origen de la filtración, el rol de cada actor
+                y el vector de exfiltración a partir de la evidencia en <code>jeanm57.E01</code>.”
+            </p>
+        </div>
+    </section>
+</section>
+
+</div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- REVEAL.JS -->
+<!-- ========================================================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/zoom/zoom.min.js"></script>
+
+<script>
+    Reveal.initialize({
+        hash: true,
+        transition: 'slide',
+        controls: true,
+        progress: true,
+        center: true,
+        slideNumber: true,
+        plugins: [
+            RevealHighlight,
+            RevealNotes,
+            RevealMarkdown,
+            RevealZoom
+        ]
+    });
+</script>
+
+</body>
+</html>

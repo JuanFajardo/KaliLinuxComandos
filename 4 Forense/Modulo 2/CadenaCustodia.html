@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Formulario de Cadena de Custodia - Bolivia</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f3f4f6;
+        margin:20px;
+    }
+
+    .container{
+        background:white;
+        border:2px solid #2563eb;
+        padding:20px;
+        max-width:1200px;
+        margin:auto;
+    }
+
+    h1{
+        text-align:center;
+        color:#2563eb;
+        margin-bottom:5px;
+    }
+
+    h2{
+        color:#1e3a8a;
+        border-bottom:1px solid #cbd5e1;
+        padding-bottom:5px;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+
+    table, th, td{
+        border:1px solid #94a3b8;
+    }
+
+    th{
+        background:#dbeafe;
+        padding:8px;
+        text-align:left;
+    }
+
+    td{
+        padding:8px;
+        vertical-align:top;
+    }
+
+    input, textarea, select{
+        width:100%;
+        border:none;
+        outline:none;
+        font-size:14px;
+        padding:5px;
+        background-color: #fefce8; /* Leve resalte para inputs */
+    }
+
+    textarea{
+        min-height:80px;
+        resize:vertical;
+    }
+
+    .section{
+        margin-top:20px;
+    }
+
+    .small{
+        font-size:12px;
+        color:#475569;
+    }
+
+    .btn{
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:15px;
+        margin-top:20px;
+    }
+
+    .btn:hover{
+        background:#1d4ed8;
+    }
+
+    @media print{
+        .btn{
+            display:none;
+        }
+    }
+
+    /* Estilo adicional para checkbox */
+    .checkbox-group label{
+        margin-right: 15px;
+        font-weight: normal;
+    }
+    input[type="checkbox"]{
+        width: auto;
+        margin-right: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formulario">
+
+    <h1>FORMULARIO DE CADENA DE CUSTODIA - BOLIVIA</h1>
+
+    <table>
+        <tr>
+            <th>Fecha</th>
+            <td><input type="date" placeholder="Ej: 2025-05-27"></td>
+
+            <th>Hora</th>
+            <td><input type="time" placeholder="Ej: 14:30"></td>
+        </tr>
+
+        <tr>
+            <th>Carátula Preventiva</th>
+            <td colspan="3"><input type="text" placeholder="Ej: Fuga de datos corporativos - M57.Biz"></td>
+        </tr>
+
+        <tr>
+            <th>Sumario N°</th>
+            <td><input type="text" placeholder="Ej: MP-CBA-2025-0456"></td>
+
+            <th>Juzgado/Fiscalía</th>
+            <td><input type="text" placeholder="Ej: Fiscalía de la Nación - La Paz"></td>
+        </tr>
+
+        <tr>
+            <th>Secretaría</th>
+            <td><input type="text" placeholder="Ej: Secretaría Tercera"></td>
+
+            <th>Lugar de Recolección</th>
+            <td><input type="text" placeholder="Ej: Oficinas M57.Biz, Calle 21 de Calacoto, La Paz"></td>
+        </tr>
+    </table>
+
+    <div class="section">
+        <h2>Identificación del Material</h2>
+
+        <table>
+            <tr>
+                <th>Tipo de Evidencia</th>
+                <td>
+                    <select>
+                        <option>Notebook</option>
+                        <option>PC Escritorio</option>
+                        <option>Teléfono Celular</option>
+                        <option>Disco Duro</option>
+                        <option>USB</option>
+                        <option>Servidor</option>
+                        <option>Otro</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Número de Serie</th>
+                <td><input type="text" placeholder="Ej: ABC123XYZ789 (Lenovo ThinkPad)"></td>
+            </tr>
+
+            <tr>
+                <th>Descripción del Material</th>
+                <td>
+                    <textarea placeholder="Ej: Notebook Dell Latitude 5420, color negro, con etiqueta de inventario N° INV-987, perteneciente al área de sistemas.">
+Equipo portátil perteneciente a Jean. Evidencia relacionada con posible exfiltración de información corporativa.
+                    </textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Hash MD5</th>
+                <td><input type="text" placeholder="Ej: d41d8cd98f00b204e9800998ecf8427e"></td>
+            </tr>
+
+            <tr>
+                <th>Hash SHA256</th>
+                <td><input type="text" placeholder="Ej: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Modo de Conservación</h2>
+
+        <table>
+            <tr>
+                <th>Medio Ambiente</th>
+                <td><input type="checkbox"> Sí</td>
+
+                <th>Conservadora Refrigerada</th>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <th>Tipo de Embalaje</th>
+                <td colspan="3">
+                    <input type="checkbox"> Bolsa Antiestática
+                    &nbsp;&nbsp;
+                    <input type="checkbox"> Caja
+                    &nbsp;&nbsp;
+                    <input type="checkbox"> Bolsa Plástica
+                    &nbsp;&nbsp;
+                    <input type="checkbox"> Otro
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Responsable del Levantamiento</h2>
+
+        <table>
+            <tr>
+                <th>Apellido y Nombre</th>
+                <td><input type="text" placeholder="Ej: Lic. Juan Carlos Mamani"></td>
+
+                <th>DNI/Carnet</th>
+                <td><input type="text" placeholder="Ej: 47896523 LP"></td>
+            </tr>
+
+            <tr>
+                <th>Dependencia</th>
+                <td><input type="text" placeholder="Ej: DITIC - Fiscalía La Paz"></td>
+
+                <th>Hora</th>
+                <td><input type="time" placeholder="Ej: 15:20"></td>
+            </tr>
+
+            <tr>
+                <th>Observaciones</th>
+                <td colspan="3">
+                    <textarea placeholder="Ej: Se encontró el dispositivo encendido y con sesión iniciada. Se procedió a la adquisición en vivo siguiendo protocolo."></textarea>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Registro de Transferencia de Custodia</h2>
+
+        <table>
+            <tr>
+                <th>Fecha/Hora</th>
+                <th>Entregado Por</th>
+                <th>Recibido Por</th>
+                <th>Motivo</th>
+            </tr>
+
+            <tr>
+                <td><input type="text" placeholder="Ej: 27/05/2025 16:00"></td>
+                <td><input type="text" placeholder="Ej: Téc. María Quispe"></td>
+                <td><input type="text" placeholder="Ej: Lic. Roberto Vargas"></td>
+                <td><input type="text" placeholder="Ej: Traslado a laboratorio forense"></td>
+            </tr>
+
+            <tr>
+                <td><input type="text" placeholder="Ej: 28/05/2025 09:30"></td>
+                <td><input type="text" placeholder="Ej: Lic. Roberto Vargas"></td>
+                <td><input type="text" placeholder="Ej: Perito Edwin Choque"></td>
+                <td><input type="text" placeholder="Ej: Análisis de disco duro"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Resumen de los Hechos</h2>
+
+        <textarea placeholder="Ej: En fecha 20 de mayo de 2025, un colaborador de M57.Biz Bolivia filtró una hoja de cálculo con información salarial. La evidencia fue encontrada en el notebook de Jean P., analista de datos. El hecho se conoció mediante una denuncia anónima. ...">
+El caso M57-Jean corresponde a una investigación forense digital relacionada con la filtración de información sensible de la empresa M57.Biz.
+
+Una hoja de cálculo con nombres y salarios de empleados apareció publicada en comentarios de una empresa competidora. Según la investigación inicial, el archivo solo estaba almacenado en el equipo portátil de Jean.
+
+Jean indicó que desconocía cómo salió la información y manifestó que posiblemente su computadora había sido comprometida por terceros.
+
+Se realizó la adquisición forense del dispositivo utilizando procedimientos de preservación de evidencia digital, generando hashes MD5 y SHA256 para verificar integridad y autenticidad de la evidencia.
+
+El objetivo del análisis consiste en reconstruir la línea temporal de eventos, identificar accesos no autorizados y determinar si existió exfiltración intencional o compromiso externo del sistema.
+        </textarea>
+    </div>
+
+    <div class="section">
+        <h2>Protocolo de Actuación para el Embalamiento del Dispositivo</h2>
+
+        <textarea placeholder="Ej: De acuerdo a la normativa boliviana (Ley N° 117, Código del Sistema Penal) y estándares internacionales ...">
+1. Identificar visualmente el dispositivo y registrar fotografías del estado inicial.
+
+2. Documentar:
+   - Marca
+   - Modelo
+   - Número de serie
+   - Estado físico
+   - Conexiones presentes
+
+3. Desconectar el equipo siguiendo procedimiento forense:
+   - Si está apagado, NO encenderlo.
+   - Si está encendido, evaluar adquisición en vivo antes de apagar.
+
+4. Etiquetar la evidencia con identificador único.
+
+5. Colocar el dispositivo en bolsa antiestática para evitar daños eléctricos.
+
+6. Sellar el embalaje utilizando cinta de evidencia inviolable.
+
+7. Registrar hora, fecha y responsable del levantamiento.
+
+8. Generar hash MD5 y SHA256 de la imagen forense obtenida.
+
+9. Transportar la evidencia en contenedor seguro evitando:
+   - Humedad
+   - Campos magnéticos
+   - Temperaturas extremas
+   - Manipulación no autorizada
+
+10. Mantener registro continuo de cadena de custodia hasta su presentación judicial o análisis pericial.
+        </textarea>
+    </div>
+
+    <div class="section">
+        <h2>Firmas</h2>
+
+        <table>
+            <tr>
+                <th>Investigador (Fiscalía / DITIC)</th>
+                <th>Custodio (Policía Científica / Laboratorio)</th>
+            </tr>
+
+            <tr>
+                <td style="height:80px;"><input type="text" placeholder="Nombre y sello"></td>
+                <td><input type="text" placeholder="Nombre y sello"></td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<div style="text-align:center;">
+    <button class="btn" onclick="exportPDF()">
+        Exportar a PDF
+    </button>
+</div>
+
+<script>
+function exportPDF() {
+
+    const element = document.getElementById('formulario');
+
+    const opt = {
+        margin: 0.5,
+        filename: 'Cadena_Custodia_Bolivia_M57.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2 },
+        jsPDF: {
+            unit: 'in',
+            format: 'a4',
+            orientation: 'portrait'
+        }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+</script>
+
+</body>
+</html>
